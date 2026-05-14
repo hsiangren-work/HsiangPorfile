@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hsiangren · Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #070711;
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+    ::selection { background: rgba(6,182,212,0.3); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+    .fade-up   { animation: fadeUp 0.7s ease both; }
+    .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.7s 0.30s ease both; }
+    .bounce    { animation: bounce 2s infinite; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(7,7,17,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      background: none; border: none; cursor: pointer;
+      font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.02em;
+      font-family: inherit;
+    }
+    .logo span { color: #06b6d4; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-link {
+      background: none; border: none; cursor: pointer;
+      color: #9ca3af; font-size: 14px; letter-spacing: 0.03em;
+      font-family: inherit; transition: color 0.2s;
+    }
+    .nav-link:hover { color: #06b6d4; }
+    .lang-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px; cursor: pointer;
+      color: #9ca3af; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+      padding: 4px 10px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .lang-btn:hover { color: #06b6d4; border-color: #06b6d4; }
+    .hamburger {
+      background: none; border: none; cursor: pointer;
+      color: #9ca3af; display: none; align-items: center;
+    }
+    .mobile-menu {
+      background: #0f0f1a; border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 24px; display: none; flex-direction: column; gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-link {
+      background: none; border: none; cursor: pointer;
+      color: #d1d5db; font-size: 16px; text-align: left; font-family: inherit;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: #06b6d4; color: #030712;
+      border: none; border-radius: 12px; padding: 14px 28px;
+      font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-primary:hover { background: #22d3ee; transform: scale(1.04); box-shadow: 0 0 20px rgba(6,182,212,0.4); }
+    .btn-secondary {
+      background: transparent; color: #9ca3af;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+      padding: 14px 28px; font-size: 15px; font-weight: 500; cursor: pointer;
+      font-family: inherit; transition: border-color 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: #06b6d4; color: #06b6d4; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .hero-tag {
+      color: #06b6d4; font-size: 13px; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 58px); font-weight: 900;
+      color: #fff; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.02em;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: #9ca3af; font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.8; margin: 0 auto 40px; max-width: 620px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .scroll-indicator {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%); color: #374151;
+    }
+
+    /* ── SECTIONS ── */
+    .section     { padding: 96px 24px; }
+    .section-alt { padding: 96px 24px; background: rgba(255,255,255,0.02); }
+    .container   { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      color: #06b6d4; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      color: #fff; font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800; margin-bottom: 24px; letter-spacing: -0.02em;
+    }
+    .body-text { color: #9ca3af; line-height: 1.8; font-size: 15px; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .about-text { display: flex; flex-direction: column; gap: 20px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: rgba(6,182,212,0.4); }
+    .stat-num { font-size: 32px; font-weight: 900; color: #06b6d4; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .stat-label { color: #6b7280; font-size: 13px; line-height: 1.5; }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .service-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 32px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(6,182,212,0.5); transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(6,182,212,0.08);
+    }
+    .service-card:hover .card-title { color: #06b6d4; }
+    .service-emoji { font-size: 36px; margin-bottom: 16px; }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; color: #fff; transition: color 0.2s; }
+    .card-subtitle { color: rgba(6,182,212,0.8); font-size: 13px; font-weight: 500; margin-bottom: 16px; }
+    .card-desc { color: #9ca3af; line-height: 1.8; font-size: 14px; margin-bottom: 20px; }
+    .card-divider { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; }
+    .fits-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .fits-list  { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fits-item  { display: flex; align-items: flex-start; gap: 8px; color: #9ca3af; font-size: 13px; }
+    .fits-arrow { color: #06b6d4; margin-top: 2px; flex-shrink: 0; }
+
+    /* ── MID CTA ── */
+    .mid-cta-section { padding: 64px 24px; text-align: center; }
+    .mid-cta {
+      max-width: 600px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(59,130,246,0.08));
+      border: 1px solid rgba(6,182,212,0.15);
+      border-radius: 24px; padding: 48px 40px;
+    }
+    .mid-cta p { color: #d1d5db; font-size: 18px; margin-bottom: 20px; }
+
+    /* ── TECH STACK ── */
+    .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .tech-card  { border: 1px solid; border-radius: 20px; padding: 28px; transition: transform 0.2s; }
+    .tech-card:hover { transform: translateY(-3px); }
+    .tech-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .tech-emoji { font-size: 28px; }
+    .tech-title { color: #fff; font-size: 16px; font-weight: 700; }
+    .tech-items { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .tech-item  { display: flex; align-items: flex-start; gap: 10px; color: #d1d5db; font-size: 14px; }
+    .tech-dot   { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .tech-note  { color: #6b7280; font-size: 12px; font-style: italic; }
+
+    /* ── CONTACT ── */
+    .contact-container { max-width: 720px; margin: 0 auto; text-align: center; }
+    .contact-btns  { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .contact-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .contact-card  {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px; min-width: 240px;
+    }
+    .contact-icon  {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #06b6d4; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-value { color: #e5e7eb; font-size: 14px; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 24px; text-align: center; color: #4b5563; font-size: 13px;
+    }
+    footer p + p { margin-top: 4px; font-size: 12px; }
+
+    /* ── GUESTBOOK ── */
+    .gb-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gb-field { margin-bottom: 16px; }
+    .gb-label { display: block; color: #d1d5db; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .gb-required { color: #06b6d4; }
+    .gb-optional { color: #6b7280; font-size: 12px; font-weight: 400; }
+    .gb-input {
+      width: 100%; padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 10px; color: #e5e7eb;
+      font-size: 15px; font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .gb-input:focus {
+      border-color: #06b6d4;
+      background: rgba(6,182,212,0.05);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12);
+    }
+    .gb-input::placeholder { color: #4b5563; }
+    textarea.gb-input { resize: vertical; min-height: 130px; }
+    .gb-flash {
+      padding: 14px 18px; border-radius: 10px;
+      margin-bottom: 24px; font-size: 14px; border-left: 4px solid;
+    }
+    .gb-flash-success { background: rgba(34,197,94,0.1);  color: #86efac; border-color: #22c55e; }
+    .gb-flash-error   { background: rgba(239,68,68,0.1);  color: #fca5a5; border-color: #ef4444; }
+
+    /* ── PORTFOLIO / TIMELINE ── */
+    .timeline { position: relative; padding-left: 36px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 12px; bottom: 12px;
+      width: 2px; background: rgba(6,182,212,0.2);
+    }
+    .company-block { position: relative; margin-bottom: 80px; }
+    .company-block::before {
+      content: ''; position: absolute; left: -43px; top: 10px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #06b6d4; box-shadow: 0 0 14px rgba(6,182,212,0.7);
+    }
+    .company-header { margin-bottom: 32px; }
+    .period-badge {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      color: #06b6d4; background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.25);
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .company-name { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .company-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-tag { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 8px; letter-spacing: 0.06em; }
+    .lang-tag.cyan { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3); color: #06b6d4; }
+    .lang-tag.purple { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #a855f7; }
+    .company-role-tag {
+      font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #9ca3af;
+    }
+    .group-section { margin-bottom: 40px; }
+    .group-header { margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .group-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #06b6d4; background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.2);
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .group-title { font-size: 15px; font-weight: 600; color: #e5e7eb; }
+
+    /* ── PROJECT CARDS ── */
+    .project-grid { display: grid; gap: 16px; }
+    .project-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .project-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .project-card {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(6,182,212,0.4); transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(6,182,212,0.07);
+    }
+    .project-card-body { padding: 14px 16px; }
+    .project-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+    .project-desc { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+
+    /* ── YOUTUBE LITE ── */
+    .yt-wrap {
+      position: relative; aspect-ratio: 16/9;
+      background: #0d0d1a; overflow: hidden; cursor: pointer;
+    }
+    .yt-wrap img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; display: block; }
+    .yt-wrap:hover img { opacity: 0.75; }
+    .yt-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(0,0,0,0.7); border: 2px solid rgba(6,182,212,0.7);
+      display: flex; align-items: center; justify-content: center;
+      color: #06b6d4; pointer-events: none;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .yt-wrap:hover .yt-play {
+      background: rgba(6,182,212,0.25); border-color: #06b6d4;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .yt-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .no-video {
+      aspect-ratio: 16/9; background: rgba(255,255,255,0.02);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #4b5563;
+    }
+    .no-video span { font-size: 12px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-grid  { grid-template-columns: 1fr; }
+      .mid-cta    { padding: 32px 24px; }
+      .gb-form-grid { grid-template-columns: 1fr; }
+      .project-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+      .project-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .timeline { padding-left: 20px; }
+      .company-block::before { left: -27px; }
+    }
+    @media (max-width: 480px) {
+      .project-grid.cols-3,
+      .project-grid.cols-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <button class="logo" onclick="smoothScroll('#top')">Hsiangren<span>.</span></button>
+      <div class="nav-links">
+        <button class="nav-link" onclick="smoothScroll('#about')">About</button>
+        <button class="nav-link" onclick="smoothScroll('#services')">Services</button>
+        <button class="nav-link" onclick="smoothScroll('#portfolio')">Portfolio</button>
+        <button class="nav-link" onclick="smoothScroll('#tech')">Tech Stack</button>
+        <button class="nav-link" onclick="smoothScroll('#contact')">Contact</button>
+        <button class="nav-link" onclick="smoothScroll('#guestbook')">Guestbook</button>
+        <a href="profile.html" class="lang-btn">🌐 中文</a>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-link" onclick="smoothScroll('#about')">About</button>
+      <button class="mobile-link" onclick="smoothScroll('#services')">Services</button>
+      <button class="mobile-link" onclick="smoothScroll('#portfolio')">Portfolio</button>
+      <button class="mobile-link" onclick="smoothScroll('#tech')">Tech Stack</button>
+      <button class="mobile-link" onclick="smoothScroll('#contact')">Contact</button>
+      <button class="mobile-link" onclick="smoothScroll('#guestbook')">Guestbook</button>
+      <a href="profile.html" class="lang-btn" style="align-self:flex-start;">🌐 中文</a>
+      <button class="btn-primary" onclick="smoothScroll('#contact')" style="justify-content:center;">Book a Free Consultation</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="blob" style="top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,0.12) 0%,transparent 70%);"></div>
+
+    <div class="hero-content">
+      <p class="hero-tag fade-up">Unity &amp; High-Performance Developer</p>
+
+      <h1 class="hero-title fade-up-2">
+        20+ Years of Engineering Depth<br>
+        <span class="hero-gradient">Building Solid, High-Performance Solutions</span>
+      </h1>
+
+      <p class="hero-sub fade-up-3">
+        Combining 5 years of <strong style="color:#fff">Unity expertise</strong> with 15+ years of <strong style="color:#fff">MMO system architecture</strong> experience.<br>
+        I transform complex logic into high-performance code, leveraging modern cloud technologies<br>
+        to build a <strong style="color:#fff">highly stable, low-maintenance</strong> technical foundation for your project.
+      </p>
+
+      <div class="hero-btns fade-up-3">
+        <button class="btn-primary" onclick="smoothScroll('#contact')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Submit for Technical Assessment
+        </button>
+        <button class="btn-secondary" onclick="smoothScroll('#services')">Explore Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ─────────────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="section-tag">About Me</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="body-text">
+            Hi, I'm <strong style="color:#fff">Hsiangren</strong>. With over <strong style="color:#fff">20 years</strong> in software and game development, I've witnessed every technological leap — from bare-metal hardware to modern cloud architecture.
+          </p>
+          <p class="body-text">
+            My early career centered on <strong style="color:#fff">MMO RPG Client/Server core implementation</strong>. Years spent managing large-scale connections and highly complex logic sharpened my engineering instincts for data consistency, memory management, and system decoupling. Even as tooling continues to evolve, this deep understanding of underlying system mechanics remains the cornerstone of how I ensure project stability.
+          </p>
+          <p class="body-text">
+            Over the past 5 years, I've shifted focus to <strong style="color:#fff">Unity C# cross-platform development</strong>, specializing in high-performance interactive apps and games. For backend needs, I advocate a <strong style="color:#fff">BaaS/Serverless-first architecture</strong> over traditional server ops — my senior recommendation to clients: lower maintenance costs, higher system reliability.
+          </p>
+          <p class="body-text" style="color:#67e8f9;font-weight:500;">
+            Twenty years of experience taught me this: the best solution always finds the optimal balance between stability and performance. If you have a technically challenging spec or research paper, I'd love to hear from you.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years of Technical<br>Cross-Gen Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">MMO</div>
+            <div class="stat-label">High-Concurrency<br>System Architecture</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Unity</div>
+            <div class="stat-label">5 Years Deep<br>Cross-Platform Delivery</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">Senior</div>
+            <div class="stat-label">Consulting-Level<br>Spec to Delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ─────────────────────────────────────────── -->
+  <section class="section-alt" id="services">
+    <div class="container">
+      <p class="section-tag">Services</p>
+      <h2 class="section-title">Services</h2>
+      <p class="body-text" style="margin-bottom:48px;max-width:500px;">Technical commitments built on real-world experience — the right implementation path for every stage of your project.</p>
+      <div class="services-grid">
+
+        <!-- Cross-Platform App -->
+        <div class="service-card">
+          <div class="service-emoji">🎯</div>
+          <h3 class="card-title">Cross-Platform App Development</h3>
+          <p class="card-subtitle">Performance &amp; efficiency advantages of the Unity stack</p>
+          <p class="card-desc">Leveraging Unity's superior cross-platform capabilities for simultaneous iOS and Android deployment. I focus on frontend interaction logic and efficient API integration.</p>
+          <div class="card-divider">
+            <p class="fits-label">Solves your problem when:</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>You need a highly customized interactive UI, not standard components</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You want a single codebase deployed to both platforms to reduce maintenance costs</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You need real-time networking features (e.g., sync, matchmaking)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Web Application -->
+        <div class="service-card">
+          <div class="service-emoji">🌐</div>
+          <h3 class="card-title">Lightweight Web Systems</h3>
+          <p class="card-subtitle">Low operational cost via Serverless architecture</p>
+          <p class="card-desc">Prioritizing cloud-managed solutions like Firebase / Supabase to build web applications without managing servers. From database schema design to WebGL content embedding — smooth, secure, and scalable.</p>
+          <div class="card-divider">
+            <p class="fits-label">Solves your problem when:</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>You need database functionality without the overhead of server management</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You want to seamlessly embed interactive WebGL content into your brand site</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You need a rapidly iterable, secure admin management system</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Game Prototype -->
+        <div class="service-card">
+          <div class="service-emoji">🎮</div>
+          <h3 class="card-title">Game Prototype &amp; Logic Engineering</h3>
+          <p class="card-subtitle">Turning design documents into stable, shippable products</p>
+          <p class="card-desc">Drawing on 10+ years of MMO backend experience to handle multiplayer networking and complex state machine design. I focus on technical prototypes and core mechanics, providing transparent assessments to avoid performance pitfalls.</p>
+          <div class="card-divider">
+            <p class="fits-label">Solves your problem when:</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>You have a core gameplay design and need expert technical execution</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You need rigorous numerical logic or real-time multiplayer synchronization</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>Resources are limited and you need an experienced engineer to prioritize the spec</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Desktop Tools -->
+        <div class="service-card">
+          <div class="service-emoji">⚙️</div>
+          <h3 class="card-title">C# Desktop Tools &amp; Automation</h3>
+          <p class="card-subtitle">High-reliability tools designed for specific workflows</p>
+          <p class="card-desc">Focused on Windows desktop application development — hardware device integration, bulk Excel data processing, or lightweight internal management tools (SQLite). Stable, user-friendly solutions delivered every time.</p>
+          <div class="card-divider">
+            <p class="fits-label">Solves your problem when:</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>Repetitive manual work needs a reliable automation script</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>You need hardware device integration for local data collection</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>Your ERP or reporting system needs a middleware layer for data transformation</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ─────────────────────────────────────── -->
+  <section class="section-alt" id="portfolio">
+    <div class="container">
+      <p class="section-tag">PORTFOLIO</p>
+      <h2 class="section-title">Portfolio &amp; Work History</h2>
+
+      <div class="timeline">
+
+        <!-- ── Gaming Company 2020–2026 ── -->
+        <div class="company-block">
+          <div class="company-header">
+            <span class="period-badge">2020 — 2026</span>
+            <h3 class="company-name">Gaming Company</h3>
+            <div class="company-tags">
+              <span class="lang-tag cyan">Unity / C#</span>
+              <span class="company-role-tag">Game Engineer</span>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">TOOLS</span>
+              <span class="group-title">Tooling &amp; Utilities · Solo Development</span>
+            </div>
+            <div class="project-grid cols-3">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="1oqCJe0xq68">
+                  <img src="https://img.youtube.com/vi/1oqCJe0xq68/mqdefault.jpg" alt="Game Recording & Monitor" loading="lazy">
+                  <button class="yt-play" aria-label="Play">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                  </button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Game Recording &amp; Monitor</p>
+                  <p class="project-desc">Auto-recording tool for QA — monitors game state in real time and flags anomalies with timestamped snapshots</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="fQzMAVEBT1I">
+                  <img src="https://img.youtube.com/vi/fQzMAVEBT1I/mqdefault.jpg" alt="Stress-Test Bot Manager" loading="lazy">
+                  <button class="yt-play" aria-label="Play">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                  </button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Stress-Test Bot Manager</p>
+                  <p class="project-desc">Batch-schedules multiple stress-test bots with real-time status monitoring and behavior script control</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="puUY3y-FDmA">
+                  <img src="https://img.youtube.com/vi/puUY3y-FDmA/mqdefault.jpg" alt="Game Stress-Test Bot" loading="lazy">
+                  <button class="yt-play" aria-label="Play">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                  </button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Game Stress-Test Bot</p>
+                  <p class="project-desc">Simulates massive concurrent connections to validate server load capacity under high traffic</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">CLIENT · SOLO</span>
+              <span class="group-title">Game Client · Solo Development</span>
+            </div>
+            <div class="project-grid cols-4">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="4b4n2Tjavyk">
+                  <img src="https://img.youtube.com/vi/4b4n2Tjavyk/mqdefault.jpg" alt="Baseball League DEMO" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Baseball League DEMO</p>
+                  <p class="project-desc">Baseball-themed electronic gaming title, full client solo development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="lY7sqq36rqU">
+                  <img src="https://img.youtube.com/vi/lY7sqq36rqU/mqdefault.jpg" alt="Two-Player Mahjong" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Two-Player Mahjong</p>
+                  <p class="project-desc">2-player Mahjong gaming title, full client solo development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="aUn4VEFFofE">
+                  <img src="https://img.youtube.com/vi/aUn4VEFFofE/mqdefault.jpg" alt="Sea & Land Battle" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Sea &amp; Land Battle</p>
+                  <p class="project-desc">Action gaming title with sea/land theme, full client solo development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="DGqff4S7CtY">
+                  <img src="https://img.youtube.com/vi/DGqff4S7CtY/mqdefault.jpg" alt="20,000 Leagues Under the Sea" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">20,000 Leagues Under the Sea</p>
+                  <p class="project-desc">Ocean-exploration themed gaming title, full client solo development</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">CLIENT · PARTIAL</span>
+              <span class="group-title">Game Client · Partial Development</span>
+            </div>
+            <div class="project-grid cols-4">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="t2zo2IHRN-Y">
+                  <img src="https://img.youtube.com/vi/t2zo2IHRN-Y/mqdefault.jpg" alt="Gold Rush Treasure" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Gold Rush Treasure</p>
+                  <p class="project-desc">Contributed client-side feature module development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="CWc9BLTTmYQ">
+                  <img src="https://img.youtube.com/vi/CWc9BLTTmYQ/mqdefault.jpg" alt="Five Lucky Stars" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Five Lucky Stars</p>
+                  <p class="project-desc">Contributed client-side feature module development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="oP37Cw4oQuw">
+                  <img src="https://img.youtube.com/vi/oP37Cw4oQuw/mqdefault.jpg" alt="War God Odin" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">War God Odin</p>
+                  <p class="project-desc">Contributed client-side feature module development</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="jM5yf3dpu9E">
+                  <img src="https://img.youtube.com/vi/jM5yf3dpu9E/mqdefault.jpg" alt="Fortune Wheel" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Fortune Wheel</p>
+                  <p class="project-desc">Contributed client-side feature module development</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /Gaming Company -->
+
+        <!-- ── Syscom Computer Engineering 2004–2020 ── -->
+        <div class="company-block">
+          <div class="company-header">
+            <span class="period-badge">2004 — 2020</span>
+            <h3 class="company-name">Syscom Computer Engineering</h3>
+            <div class="company-tags">
+              <span class="lang-tag purple">C++</span>
+              <span class="company-role-tag">Game Engineer</span>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">PARTICIPATED</span>
+              <span class="group-title">Contributed · Server + Data Editor</span>
+            </div>
+            <div class="project-grid cols-3">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="lGck-RJv48c">
+                  <img src="https://img.youtube.com/vi/lGck-RJv48c/mqdefault.jpg" alt="Rune of Magic" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Rune of Magic</p>
+                  <p class="project-desc">Popular MMORPG in Europe &amp; America — responsible for server-side feature development and data editor</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="Uy--xawRui8">
+                  <img src="https://img.youtube.com/vi/Uy--xawRui8/mqdefault.jpg" alt="Dragon Chronicle" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Dragon Chronicle</p>
+                  <p class="project-desc">MMORPG — responsible for server-side feature development and data editor</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="rhXDeaKnOpI">
+                  <img src="https://img.youtube.com/vi/rhXDeaKnOpI/mqdefault.jpg" alt="Flame of War" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Flame of War</p>
+                  <p class="project-desc">Action RPG — responsible for server-side feature development and data editor</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">FULL SOLO</span>
+              <span class="group-title">Full Solo · Client + Server + Data Editor</span>
+            </div>
+            <div class="project-grid cols-3">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="hNmulNi1g1o">
+                  <img src="https://img.youtube.com/vi/hNmulNi1g1o/mqdefault.jpg" alt="Nana Fantasy Adventure" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Nana Fantasy Adventure</p>
+                  <p class="project-desc">Client, Server, and Data Editor — all three components delivered solo</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="GG8McJOeNqU">
+                  <img src="https://img.youtube.com/vi/GG8McJOeNqU/mqdefault.jpg" alt="Nana Fantasy Adventure RE" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Nana Fantasy Adventure RE</p>
+                  <p class="project-desc">Enhanced remake of the original — all three components delivered solo</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="E08qou-Ljuo">
+                  <img src="https://img.youtube.com/vi/E08qou-Ljuo/mqdefault.jpg" alt="Nana's Three Kingdoms Adventure" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Nana's Three Kingdoms Adventure</p>
+                  <p class="project-desc">Three Kingdoms-themed online game — all three components delivered solo</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /Syscom -->
+
+        <!-- ── Softstar Technology 2000–2004 ── -->
+        <div class="company-block">
+          <div class="company-header">
+            <span class="period-badge">2000 — 2004</span>
+            <h3 class="company-name">Softstar Technology</h3>
+            <div class="company-tags">
+              <span class="lang-tag purple">C++</span>
+              <span class="company-role-tag">Game Engineer</span>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <span class="group-label">PARTICIPATED</span>
+              <span class="group-title">Contributed · Server + Data Editor</span>
+            </div>
+            <div class="project-grid cols-3">
+
+              <div class="project-card">
+                <div class="yt-wrap" data-vid="7sK5wvJHNKU">
+                  <img src="https://img.youtube.com/vi/7sK5wvJHNKU/mqdefault.jpg" alt="Xuan-Yuan Sword Online" loading="lazy">
+                  <button class="yt-play" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Xuan-Yuan Sword Online</p>
+                  <p class="project-desc">Iconic wuxia IP online game — responsible for server-side feature development and data editor</p>
+                </div>
+              </div>
+
+              <div class="project-card">
+                <div class="no-video">
+                  <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                  <span>No video available</span>
+                </div>
+                <div class="project-card-body">
+                  <p class="project-title">Flying Adventure Online (early phase)</p>
+                  <p class="project-desc">Responsible for early-phase server-side feature development and data editor</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /Softstar -->
+
+      </div><!-- /timeline -->
+    </div>
+  </section>
+
+  <!-- ── MID CTA ─────────────────────────────────────────── -->
+  <div class="mid-cta-section">
+    <div class="mid-cta">
+      <p>Like what you see? Let me do something similar for your project.</p>
+      <button class="btn-primary" onclick="smoothScroll('#contact')" style="margin:0 auto;">
+        Discuss Your Project
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── TECH STACK ─────────────────────────────────────── -->
+  <section class="section-alt" id="tech">
+    <div class="container">
+      <p class="section-tag">Tech Stack</p>
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="tech-grid">
+
+        <div class="tech-card" style="background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🧠</span>
+            <h3 class="tech-title">High-Performance Core Logic</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>C / C++ — go-to for performance-critical scenarios</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>Memory management &amp; low-latency system development</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>Large-scale MMO Client/Server architecture design</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>Real-time packet processing &amp; high-concurrency optimization</li>
+          </ul>
+          <p class="tech-note">Best for: real-time networking features, performance-critical core modules</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🖥️</span>
+            <h3 class="tech-title">Cross-Platform Visual Development</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>Unity + C# — one project, multi-platform output</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>iOS / Android / WebGL / PC simultaneous builds</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>2D / 3D games and interactive application development</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>Cross-platform UI/UX implementation</li>
+          </ul>
+          <p class="tech-note">Best for: mobile apps, interactive web experiences, mid-size games</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🗄️</span>
+            <h3 class="tech-title">Database &amp; Backend Architecture</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>SQL relational database design &amp; query optimization</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>RESTful API design &amp; integration</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>Server-Client communication architecture</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>Data modeling &amp; scalability planning</li>
+          </ul>
+          <p class="tech-note">Best for: any application requiring data storage and management</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(249,115,22,0.08);border-color:rgba(249,115,22,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🔧</span>
+            <h3 class="tech-title">Dev Tools &amp; Workflow</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>Git version control</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>Cross-platform build pipelines (iOS / Android / Web)</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>Requirements → Prototype → Testing → Delivery</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>Full documentation &amp; transparent communication</li>
+          </ul>
+          <p class="tech-note">End-to-end ownership from first call to final launch</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ─────────────────────────────────────────── -->
+  <section class="section" id="contact">
+    <div class="contact-container">
+      <p class="section-tag">Technical Assessment</p>
+      <h2 class="section-title" style="font-size:32px;">Have a Spec or Reference Paper?</h2>
+      <p class="body-text" style="font-size:17px;line-height:1.8;max-width:600px;margin:0 auto 48px;">
+        Whether it's a finalized PRD, a feature list, or an academic paper you want turned into working code — I can provide concrete technical breakdown. I'll give practical advice on implementation difficulty, performance bottlenecks, and technology selection.
+      </p>
+
+      <div class="contact-btns">
+        <a href="mailto:hsiangren.work@gmail.com?subject=Technical Assessment Request&body=Hi, I have a [spec / paper] I'd like assessed for implementation..." class="btn-primary" style="padding:16px 32px;font-size:16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          Attach Documents for Dev Advice
+        </a>
+        <a href="https://line.me/ti/p/@882lzpyh" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:16px 32px;font-size:16px;">
+          Send via LINE
+        </a>
+      </div>
+
+      <p style="font-size: 13px; color: #6b7280; margin-top: 24px;">
+        * All submitted documents are used for evaluation purposes only and are strictly confidential.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── GUESTBOOK ─────────────────────────────────────── -->
+  <section class="section-alt" id="guestbook">
+    <div class="container" style="max-width:720px;">
+      <p class="section-tag">Guestbook</p>
+      <h2 class="section-title">Guestbook</h2>
+      <p class="body-text" style="margin-bottom:36px;">Have something to say, a collaboration proposal, or a question? Feel free to leave a message — I'll get back to you soon.</p>
+
+      <div id="gb-flash" class="gb-flash" style="display:none;"></div>
+
+      <form id="gb-form">
+        <div class="gb-form-grid">
+          <div class="gb-field">
+            <label class="gb-label">Name <span class="gb-required">*</span></label>
+            <input type="text" id="gb-name" class="gb-input" maxlength="50" required autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="gb-field">
+            <label class="gb-label">Email <span class="gb-required">*</span></label>
+            <input type="email" id="gb-email" class="gb-input" maxlength="100" required autocomplete="email" placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="gb-field">
+          <label class="gb-label">Phone <span class="gb-optional">(optional)</span></label>
+          <input type="tel" id="gb-phone" class="gb-input" maxlength="30" autocomplete="tel" placeholder="Optional">
+        </div>
+        <div class="gb-field">
+          <label class="gb-label">Message <span class="gb-required">*</span></label>
+          <textarea id="gb-content" class="gb-input" rows="6" maxlength="2000" required placeholder="Your message, collaboration idea..."></textarea>
+        </div>
+        <div style="margin-top:20px;">
+          <button type="submit" id="gb-submit" class="btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 Hsiangren · Full-Stack Freelance Developer · Taiwan</p>
+    <p>Unity · C# · C++ · SQL · RESTful API</p>
+    <p style="margin-top:10px;">
+      <a href="admin.html"
+         style="color:#374151;font-size:11px;text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;"
+         onmouseover="this.style.color='#06b6d4'" onmouseout="this.style.color='#374151'">Admin</a>
+    </p>
+  </footer>
+
+  <!-- ══ Firebase SDK ══════════════════════════════════════ -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDYZpO9uHcWrf9OXdgQXXSGk7yb_PhLAr0",
+      authDomain: "hsiang-site.firebaseapp.com",
+      projectId: "hsiang-site",
+      storageBucket: "hsiang-site.firebasestorage.app",
+      messagingSenderId: "906328432539",
+      appId: "1:906328432539:web:e9366239ef094508158b3e",
+      measurementId: "G-MZYDGG2WKS"
+    };
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+  </script>
+
+  <!-- ══ Guestbook Logic ════════════════════════════════════════ -->
+  <script>
+  (function () {
+    var form      = document.getElementById('gb-form');
+    var flashEl   = document.getElementById('gb-flash');
+    var submitBtn = document.getElementById('gb-submit');
+
+    function showFlash(type, msg) {
+      flashEl.className      = 'gb-flash gb-flash-' + type;
+      flashEl.textContent    = msg;
+      flashEl.style.display  = 'block';
+      if (type === 'success') {
+        setTimeout(function () { flashEl.style.display = 'none'; }, 5000);
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name    = document.getElementById('gb-name').value.trim();
+      var email   = document.getElementById('gb-email').value.trim();
+      var phone   = document.getElementById('gb-phone').value.trim();
+      var content = document.getElementById('gb-content').value.trim();
+
+      // Validation
+      var errors = [];
+      if (!name)    errors.push('Name is required.');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                    errors.push('Please enter a valid email address.');
+      if (!content) errors.push('Message is required.');
+      if (name.length    > 50)   errors.push('Name is too long (max 50 chars).');
+      if (phone.length   > 30)   errors.push('Phone number is too long.');
+      if (content.length > 2000) errors.push('Message is too long (max 2000 chars).');
+      if (errors.length) { showFlash('error', errors.join(' ')); return; }
+
+      submitBtn.disabled    = true;
+      submitBtn.textContent = 'Sending...';
+      flashEl.style.display = 'none';
+
+      // Write to Firestore
+      db.collection('messages').add({
+        name:       name,
+        email:      email,
+        phone:      phone,
+        content:    content,
+        user_agent: (navigator.userAgent || '').substring(0, 255),
+        created_at: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function () {
+        showFlash('success', 'Thank you for your message! I will get back to you soon.');
+        form.reset();
+        sendNotifications({ name: name, email: email, phone: phone, content: content });
+      }).catch(function (err) {
+        showFlash('error', 'Submission failed. Please try again later. (' + (err.message || err) + ')');
+      }).finally(function () {
+        submitBtn.disabled    = false;
+        submitBtn.textContent = 'Send Message';
+      });
+    });
+
+    /* ── Send Notifications (Telegram / Email) ── */
+    function sendNotifications(data) {
+      db.collection('config').doc('notifications').get().then(function (doc) {
+        if (!doc.exists) return;
+        var cfg = doc.data();
+
+        // Telegram
+        if (cfg.telegram_enabled && cfg.telegram_bot_token && cfg.telegram_chat_id) {
+          var lines = [
+            '🔔 *New Message Notification*',
+            '',
+            '👤 Name: ' + data.name,
+            '📧 Email: ' + data.email
+          ];
+          if (data.phone) lines.push('📞 Phone: ' + data.phone);
+          lines.push('', '💬 Message:', data.content, '', '🕐 Time: ' + new Date().toLocaleString('en-US'));
+
+          fetch('https://api.telegram.org/bot' + encodeURIComponent(cfg.telegram_bot_token) + '/sendMessage', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+              chat_id:    cfg.telegram_chat_id,
+              text:       lines.join('\n'),
+              parse_mode: 'Markdown'
+            })
+          }).catch(function () {});
+        }
+
+        // EmailJS
+        if (cfg.send_email && cfg.emailjs_service_id && cfg.emailjs_template_id && cfg.emailjs_public_key) {
+          emailjs.init({ publicKey: cfg.emailjs_public_key });
+          emailjs.send(cfg.emailjs_service_id, cfg.emailjs_template_id, {
+            to_email:   cfg.admin_email  || '',
+            from_name:  data.name,
+            from_email: data.email,
+            phone:      data.phone       || '(not provided)',
+            message:    data.content,
+            sent_at:    new Date().toLocaleString('en-US')
+          }).catch(function () {});
+        }
+      }).catch(function () {});
+    }
+
+  })();
+  </script>
+
+  <script>
+    // Nav scroll effect
+    window.addEventListener('scroll', function () {
+      document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu toggle
+    var menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+      document.getElementById('icon-menu').style.display  = menuOpen ? 'none'  : 'block';
+      document.getElementById('icon-close').style.display = menuOpen ? 'block' : 'none';
+    }
+
+    // Smooth scroll helper
+    function smoothScroll(href) {
+      if (menuOpen) toggleMenu();
+      var el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <!-- ── YouTube Lite ── -->
+  <script>
+    document.querySelectorAll('.yt-wrap[data-vid]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var vid = el.dataset.vid;
+        el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>';
+      });
+    });
+  </script>
+
+</body>
+</html>

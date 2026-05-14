@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理後台 · 祥人</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #070711;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      color: #e5e7eb;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    ::selection { background: rgba(6,182,212,0.3); }
+
+    /* ── 登入頁 ── */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center;
+      justify-content: center; padding: 40px 24px;
+    }
+    .login-card {
+      width: 100%; max-width: 420px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 40px 36px;
+    }
+    .login-logo {
+      font-size: 22px; font-weight: 900; color: #fff;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .login-logo span { color: #06b6d4; }
+    .login-subtitle { color: #6b7280; font-size: 14px; margin-bottom: 32px; }
+
+    /* ── 通用表單 ── */
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; color: #d1d5db; font-size: 13px;
+      font-weight: 500; margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 10px; color: #e5e7eb;
+      font-size: 15px; font-family: inherit;
+      transition: border-color 0.2s, background 0.2s; outline: none;
+    }
+    .form-input:focus {
+      border-color: #06b6d4;
+      background: rgba(6,182,212,0.05);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12);
+    }
+    .form-input::placeholder { color: #4b5563; }
+    .form-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* 核取方塊 */
+    .checkbox-row {
+      display: flex; align-items: center; gap: 10px;
+      cursor: pointer; color: #d1d5db; font-size: 14px;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 16px; height: 16px; accent-color: #06b6d4; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* ── 按鈕 ── */
+    .btn-primary {
+      background: #06b6d4; color: #030712;
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: inherit; width: 100%;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #22d3ee; transform: scale(1.02);
+      box-shadow: 0 0 16px rgba(6,182,212,0.4);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary.btn-block { width: 100%; }
+
+    .btn-save {
+      background: #06b6d4; color: #030712;
+      border: none; border-radius: 10px; padding: 11px 28px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-save:hover:not(:disabled) { background: #22d3ee; box-shadow: 0 0 12px rgba(6,182,212,0.35); }
+    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-danger {
+      background: rgba(239,68,68,0.15); color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 8px; padding: 6px 14px;
+      font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239,68,68,0.25); border-color: rgba(239,68,68,0.5); }
+    .btn-danger:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-outline {
+      background: transparent; color: #9ca3af;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 8px 18px;
+      font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: #06b6d4; color: #06b6d4; }
+    .btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-test {
+      background: rgba(255,255,255,0.05); color: #9ca3af;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 8px; padding: 8px 16px;
+      font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit;
+      transition: border-color 0.2s, color 0.2s, background 0.2s; white-space: nowrap;
+    }
+    .btn-test:hover:not(:disabled) { border-color: #06b6d4; color: #06b6d4; background: rgba(6,182,212,0.07); }
+    .btn-test:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Flash 通知 ── */
+    .flash {
+      padding: 14px 18px; border-radius: 10px;
+      margin-bottom: 24px; font-size: 14px; border-left: 4px solid;
+    }
+    .flash-success { background: rgba(34,197,94,0.1);  color: #86efac; border-color: #22c55e; }
+    .flash-error   { background: rgba(239,68,68,0.1);  color: #fca5a5; border-color: #ef4444; }
+    .flash-info    { background: rgba(6,182,212,0.1);  color: #67e8f9; border-color: #06b6d4; }
+
+    /* ── 後台 Header ── */
+    .admin-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7,7,17,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .admin-header-inner {
+      max-width: 1000px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .admin-logo { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -0.02em; }
+    .admin-logo span { color: #06b6d4; }
+    .admin-user { color: #6b7280; font-size: 13px; }
+
+    /* ── Tab 導覽 ── */
+    .tab-nav {
+      max-width: 1000px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; gap: 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      color: #6b7280; font-size: 14px; font-weight: 500;
+      font-family: inherit; padding: 14px 18px;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { color: #d1d5db; }
+    .tab-btn.active { color: #06b6d4; border-bottom-color: #06b6d4; }
+
+    /* ── 後台 Main ── */
+    .admin-main { padding: 36px 24px; max-width: 1000px; margin: 0 auto; }
+
+    /* ── 留言列表 ── */
+    .title-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .section-title-text { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .count-badge {
+      background: rgba(6,182,212,0.15); color: #67e8f9;
+      border: 1px solid rgba(6,182,212,0.3);
+      font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500;
+    }
+    .messages-list { display: flex; flex-direction: column; gap: 16px; }
+    .msg-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .msg-card:hover { border-color: rgba(6,182,212,0.25); }
+    .msg-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .msg-name  { font-size: 16px; font-weight: 700; color: #fff; }
+    .msg-meta  { margin-left: 8px; font-size: 13px; color: #6b7280; }
+    .msg-meta a { color: #06b6d4; text-decoration: none; }
+    .msg-meta a:hover { text-decoration: underline; }
+    .msg-time  { font-size: 12px; color: #4b5563; white-space: nowrap; }
+    .msg-body  {
+      color: #d1d5db; font-size: 14px; line-height: 1.8;
+      white-space: pre-wrap; word-break: break-word; margin-bottom: 14px;
+    }
+    .msg-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.05);
+      gap: 12px; flex-wrap: wrap;
+    }
+    .msg-ua {
+      font-size: 11px; color: #374151;
+      font-family: ui-monospace, Consolas, monospace;
+      word-break: break-all; flex: 1; min-width: 0;
+    }
+
+    /* ── 設定頁 ── */
+    .settings-section { max-width: 680px; }
+    .settings-block {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 28px 28px 24px;
+      margin-bottom: 20px;
+    }
+    .settings-block-title {
+      font-size: 16px; font-weight: 700; color: #fff;
+      margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+    }
+    .settings-block-sub {
+      font-size: 13px; color: #6b7280; margin-bottom: 20px;
+    }
+    .settings-divider {
+      border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 20px 0;
+    }
+    .hint-box {
+      background: rgba(6,182,212,0.06);
+      border: 1px solid rgba(6,182,212,0.15);
+      border-radius: 10px; padding: 12px 16px;
+      font-size: 12px; color: #9ca3af; line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .hint-box code {
+      background: rgba(255,255,255,0.08); color: #67e8f9;
+      padding: 1px 6px; border-radius: 4px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    }
+    .inline-row {
+      display: flex; gap: 8px; align-items: stretch;
+    }
+    .inline-row .form-input { flex: 1; }
+    .settings-actions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+
+    /* ── Empty / Loading ── */
+    .empty-state {
+      padding: 80px 20px; text-align: center; color: #4b5563;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(255,255,255,0.06);
+      border-radius: 16px; font-size: 15px;
+    }
+    .loading-state { color: #6b7280; text-align: center; padding: 60px 0; font-size: 14px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .login-card   { padding: 28px 20px; }
+      .admin-main   { padding: 24px 16px; }
+      .msg-card     { padding: 18px 16px; }
+      .settings-block { padding: 20px 16px; }
+      .inline-row   { flex-direction: column; }
+      .tab-nav      { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ 登入區塊 ════════════════════════════════════════════ -->
+  <div id="loginWrap" class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">祥人<span>.</span></div>
+      <p class="login-subtitle">管理員後台 · 請先登入</p>
+
+      <div id="login-flash" class="flash flash-error" style="display:none;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" class="form-input"
+                 required autocomplete="email" placeholder="admin@example.com">
+        </div>
+        <div class="form-group">
+          <label for="login-password">密碼</label>
+          <input type="password" id="login-password" class="form-input"
+                 required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <div style="margin-top:24px;">
+          <button type="submit" id="loginBtn" class="btn-primary">登入</button>
+        </div>
+      </form>
+
+      <p style="margin-top:20px;text-align:center;">
+        <a href="profile.html"
+           style="color:#4b5563;font-size:13px;text-decoration:none;"
+           onmouseover="this.style.color='#06b6d4'" onmouseout="this.style.color='#4b5563'">
+          ← 回到個人頁
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ 管理後台 ═══════════════════════════════════════════ -->
+  <div id="adminWrap" style="display:none;">
+
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <span class="admin-logo">祥人<span>.</span> 管理後台</span>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span class="admin-user" id="admin-email-display"></span>
+          <a href="profile.html"
+             style="color:#6b7280;font-size:13px;text-decoration:none;transition:color 0.2s;"
+             onmouseover="this.style.color='#06b6d4'" onmouseout="this.style.color='#6b7280'">← 個人頁</a>
+          <button class="btn-outline" id="logoutBtn">登出</button>
+        </div>
+      </div>
+      <!-- Tab 導覽 -->
+      <nav class="tab-nav">
+        <button class="tab-btn active" id="tabBtnMessages" onclick="showTab('messages')">📋 留言列表</button>
+        <button class="tab-btn"        id="tabBtnSettings" onclick="showTab('settings')">⚙️ 系統設定</button>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <div id="admin-flash" class="flash" style="display:none;"></div>
+
+      <!-- ── 留言列表 ─────────────────────────────────── -->
+      <section id="sectionMessages">
+        <div class="title-row">
+          <h2 class="section-title-text">留言列表</h2>
+          <span class="count-badge" id="msgCount">共 0 筆</span>
+          <div style="margin-left:auto;">
+            <button class="btn-outline" id="refreshBtn">重新整理</button>
+          </div>
+        </div>
+        <div id="messagesContainer">
+          <div class="loading-state">載入中…</div>
+        </div>
+      </section>
+
+      <!-- ── 系統設定 ─────────────────────────────────── -->
+      <section id="sectionSettings" style="display:none;">
+        <div class="title-row">
+          <h2 class="section-title-text">系統設定</h2>
+        </div>
+
+        <!-- Gmail 通知 -->
+        <div class="settings-block">
+          <div class="settings-block-title">✉️ Gmail 通知設定</div>
+          <div class="settings-block-sub">收到新留言時自動寄信到你的信箱（透過 EmailJS 發送）</div>
+
+          <div class="hint-box">
+            EmailJS 設定步驟：① 到 <code>emailjs.com</code> 免費註冊 → ② Dashboard 連結 Gmail Service，取得 <code>Service ID</code>
+            → ③ Email Templates 建立樣板，取得 <code>Template ID</code>（變數可用 <code>&#123;&#123;from_name&#125;&#125;</code>、<code>&#123;&#123;from_email&#125;&#125;</code>、<code>&#123;&#123;message&#125;&#125;</code>）
+            → ④ Account → General 取得 <code>Public Key</code>。
+          </div>
+
+          <div class="form-group">
+            <label>
+              <div class="checkbox-row">
+                <input type="checkbox" id="cfg_send_email">
+                收到新留言時寄送 Email 通知
+              </div>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg_admin_email">通知收件 Email（你的 Gmail）</label>
+            <input type="email" id="cfg_admin_email" class="form-input"
+                   placeholder="your@gmail.com">
+          </div>
+          <div class="form-group">
+            <label for="cfg_emailjs_service_id">EmailJS Service ID</label>
+            <input type="text" id="cfg_emailjs_service_id" class="form-input"
+                   placeholder="service_xxxxxxx" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="cfg_emailjs_template_id">EmailJS Template ID</label>
+            <input type="text" id="cfg_emailjs_template_id" class="form-input"
+                   placeholder="template_xxxxxxx" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="cfg_emailjs_public_key">EmailJS Public Key</label>
+            <input type="text" id="cfg_emailjs_public_key" class="form-input"
+                   placeholder="xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+          </div>
+
+          <hr class="settings-divider">
+
+          <p style="font-size:13px;color:#9ca3af;margin-bottom:12px;">測試 Email 通知（填入上方設定後再測試）</p>
+          <div class="inline-row">
+            <input type="email" id="test_email_target" class="form-input"
+                   placeholder="輸入測試收件信箱">
+            <button type="button" id="btnTestEmail" class="btn-test">送出 Email 測試</button>
+          </div>
+        </div>
+
+        <!-- Telegram 通知 -->
+        <div class="settings-block">
+          <div class="settings-block-title">✈️ Telegram 通知設定</div>
+          <div class="settings-block-sub">收到新留言時透過 Telegram Bot 傳送提醒訊息</div>
+
+          <div class="hint-box">
+            取得步驟：① 在 Telegram 搜尋 <code>@BotFather</code>，輸入 <code>/newbot</code> 建立 Bot，取得 <code>Bot Token</code>
+            → ② 與你的 Bot 對話傳一則訊息
+            → ③ 開啟 <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>，從 <code>result[0].message.chat.id</code> 取得 <code>Chat ID</code>。
+          </div>
+
+          <div class="form-group">
+            <label>
+              <div class="checkbox-row">
+                <input type="checkbox" id="cfg_telegram_enabled">
+                啟用 Telegram 通知
+              </div>
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="cfg_tg_token">Bot Token</label>
+            <input type="text" id="cfg_tg_token" class="form-input"
+                   placeholder="1234567890:ABCdefGhIJKlmNoPQrsTUvwxyZ" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="cfg_tg_chat_id">Chat ID</label>
+            <input type="text" id="cfg_tg_chat_id" class="form-input"
+                   placeholder="123456789 或 -1001234567890（群組）" autocomplete="off">
+          </div>
+
+          <hr class="settings-divider">
+
+          <p style="font-size:13px;color:#9ca3af;margin-bottom:12px;">測試 Telegram 通知（使用上方目前填入的 Token / Chat ID）</p>
+          <button type="button" id="btnTestTelegram" class="btn-test">送出 Telegram 測試</button>
+        </div>
+
+        <!-- 儲存按鈕 -->
+        <div class="settings-actions">
+          <button type="button" id="btnSaveSettings" class="btn-save">儲存所有設定</button>
+          <span id="save-status" style="font-size:13px;color:#6b7280;"></span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══ Firebase SDK ════════════════════════════════════════ -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    // ── Firebase 初始化 ──────────────────────────────────────
+    const firebaseConfig = {
+      apiKey: "AIzaSyDYZpO9uHcWrf9OXdgQXXSGk7yb_PhLAr0",
+      authDomain: "hsiang-site.firebaseapp.com",
+      projectId: "hsiang-site",
+      storageBucket: "hsiang-site.firebasestorage.app",
+      messagingSenderId: "906328432539",
+      appId: "1:906328432539:web:e9366239ef094508158b3e",
+      measurementId: "G-MZYDGG2WKS"
+    };
+    firebase.initializeApp(firebaseConfig);
+    var auth = firebase.auth();
+    var db   = firebase.firestore();
+  </script>
+
+  <!-- ══ 後台主邏輯 ══════════════════════════════════════════ -->
+  <script>
+  (function () {
+
+    /* ── helpers ─────────────────────────────────────────── */
+    function $(id) { return document.getElementById(id); }
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+      });
+    }
+
+    function showAdminFlash(type, msg, autohide) {
+      var f = $('admin-flash');
+      f.className     = 'flash flash-' + type;
+      f.textContent   = msg;
+      f.style.display = 'block';
+      if (autohide) {
+        setTimeout(function () {
+          if (f.textContent === msg) f.style.display = 'none';
+        }, 4000);
+      }
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return '—';
+      var d = (ts.toDate ? ts.toDate() : new Date(ts));
+      return d.toLocaleString('zh-TW', {
+        year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+      });
+    }
+
+    /* ── Tab 切換 ────────────────────────────────────────── */
+    window.showTab = function (name) {
+      $('sectionMessages').style.display = (name === 'messages') ? '' : 'none';
+      $('sectionSettings').style.display = (name === 'settings') ? '' : 'none';
+      $('tabBtnMessages').classList.toggle('active', name === 'messages');
+      $('tabBtnSettings').classList.toggle('active', name === 'settings');
+      $('admin-flash').style.display = 'none';
+    };
+
+    /* ── 登入 ────────────────────────────────────────────── */
+    $('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email    = $('login-email').value.trim();
+      var password = $('login-password').value;
+      var btn      = $('loginBtn');
+      btn.disabled    = true;
+      btn.textContent = '登入中…';
+      $('login-flash').style.display = 'none';
+
+      auth.signInWithEmailAndPassword(email, password)
+        .catch(function (err) {
+          var msg;
+          switch (err.code) {
+            case 'auth/user-not-found':
+            case 'auth/wrong-password':
+            case 'auth/invalid-credential': msg = 'Email 或密碼錯誤。'; break;
+            case 'auth/invalid-email':      msg = 'Email 格式不正確。'; break;
+            case 'auth/too-many-requests':  msg = '嘗試次數過多，請稍後再試。'; break;
+            default: msg = '登入失敗：' + (err.message || err.code);
+          }
+          var f = $('login-flash');
+          f.textContent = msg; f.style.display = 'block';
+        }).finally(function () {
+          btn.disabled    = false;
+          btn.textContent = '登入';
+        });
+    });
+
+    /* ── 登出 ────────────────────────────────────────────── */
+    $('logoutBtn').addEventListener('click', function () { auth.signOut(); });
+
+    /* ── Auth 狀態監聽 ───────────────────────────────────── */
+    auth.onAuthStateChanged(function (user) {
+      if (user) {
+        $('loginWrap').style.display         = 'none';
+        $('adminWrap').style.display         = 'block';
+        $('admin-email-display').textContent = user.email;
+        loadMessages();
+        loadSettings();
+      } else {
+        $('loginWrap').style.display = 'flex';
+        $('adminWrap').style.display = 'none';
+      }
+    });
+
+    /* ════════════════════════════════════════════════════════
+       留言列表
+    ════════════════════════════════════════════════════════ */
+    $('refreshBtn').addEventListener('click', loadMessages);
+
+    function loadMessages() {
+      $('messagesContainer').innerHTML = '<div class="loading-state">載入中…</div>';
+      $('admin-flash').style.display   = 'none';
+
+      db.collection('messages')
+        .orderBy('created_at', 'desc')
+        .get()
+        .then(function (snap) {
+          var msgs = [];
+          snap.forEach(function (doc) {
+            var d = doc.data(); d._id = doc.id; msgs.push(d);
+          });
+          renderMessages(msgs);
+        })
+        .catch(function (err) {
+          showAdminFlash('error', '載入留言失敗：' + (err.message || err), false);
+          $('messagesContainer').innerHTML = '<div class="empty-state">載入失敗，請重新整理。</div>';
+        });
+    }
+
+    function renderMessages(messages) {
+      $('msgCount').textContent = '共 ' + messages.length + ' 筆';
+      if (!messages.length) {
+        $('messagesContainer').innerHTML = '<div class="empty-state">目前還沒有任何留言。</div>';
+        return;
+      }
+      var html = messages.map(function (m) {
+        var phonePart = m.phone ? '・' + escHtml(m.phone) : '';
+        var bodyHtml  = escHtml(m.content).replace(/\n/g, '<br>');
+        return '<article class="msg-card">' +
+          '<div class="msg-header">' +
+            '<div>' +
+              '<strong class="msg-name">' + escHtml(m.name) + '</strong>' +
+              '<span class="msg-meta">' +
+                '<a href="mailto:' + escHtml(m.email) + '">' + escHtml(m.email) + '</a>' +
+                phonePart +
+              '</span>' +
+            '</div>' +
+            '<span class="msg-time">' + formatTimestamp(m.created_at) + '</span>' +
+          '</div>' +
+          '<div class="msg-body">' + bodyHtml + '</div>' +
+          '<div class="msg-footer">' +
+            '<span class="msg-ua">' + escHtml(m.user_agent || '') + '</span>' +
+            '<button class="btn-danger" data-id="' + escHtml(m._id) + '">刪除</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      $('messagesContainer').innerHTML = '<div class="messages-list">' + html + '</div>';
+
+      $('messagesContainer').querySelectorAll('button[data-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deleteMessage(this.getAttribute('data-id'), this);
+        });
+      });
+    }
+
+    function deleteMessage(id, btn) {
+      if (!confirm('確定要刪除這則留言嗎？')) return;
+      if (btn) btn.disabled = true;
+      db.collection('messages').doc(id).delete()
+        .then(function () {
+          showAdminFlash('success', '留言已刪除。', true);
+          loadMessages();
+        })
+        .catch(function (err) {
+          if (btn) btn.disabled = false;
+          showAdminFlash('error', '刪除失敗：' + (err.message || err), false);
+        });
+    }
+
+    /* ════════════════════════════════════════════════════════
+       系統設定
+    ════════════════════════════════════════════════════════ */
+    var CONFIG_DOC = db.collection('config').doc('notifications');
+
+    /* ── 載入設定 ── */
+    function loadSettings() {
+      CONFIG_DOC.get().then(function (doc) {
+        var cfg = doc.exists ? doc.data() : {};
+        $('cfg_send_email').checked         = !!cfg.send_email;
+        $('cfg_admin_email').value          = cfg.admin_email          || '';
+        $('cfg_emailjs_service_id').value   = cfg.emailjs_service_id   || '';
+        $('cfg_emailjs_template_id').value  = cfg.emailjs_template_id  || '';
+        $('cfg_emailjs_public_key').value   = cfg.emailjs_public_key   || '';
+        $('cfg_telegram_enabled').checked   = !!cfg.telegram_enabled;
+        $('cfg_tg_token').value             = cfg.telegram_bot_token   || '';
+        $('cfg_tg_chat_id').value           = cfg.telegram_chat_id     || '';
+      }).catch(function (err) {
+        console.warn('載入設定失敗：', err);
+      });
+    }
+
+    /* ── 儲存設定 ── */
+    $('btnSaveSettings').addEventListener('click', function () {
+      var btn = this;
+      var statusEl = $('save-status');
+
+      // 驗證
+      var tgEnabled = $('cfg_telegram_enabled').checked;
+      var tgToken   = $('cfg_tg_token').value.trim();
+      var tgChat    = $('cfg_tg_chat_id').value.trim();
+      if (tgEnabled && (!tgToken || !tgChat)) {
+        showAdminFlash('error', '啟用 Telegram 通知時，Bot Token 與 Chat ID 不可為空。', false);
+        showTab('settings');
+        return;
+      }
+
+      var emailEnabled  = $('cfg_send_email').checked;
+      var serviceId     = $('cfg_emailjs_service_id').value.trim();
+      var templateId    = $('cfg_emailjs_template_id').value.trim();
+      var publicKey     = $('cfg_emailjs_public_key').value.trim();
+      if (emailEnabled && (!serviceId || !templateId || !publicKey)) {
+        showAdminFlash('error', '啟用 Email 通知時，EmailJS 的三項設定不可為空。', false);
+        showTab('settings');
+        return;
+      }
+
+      btn.disabled       = true;
+      statusEl.textContent = '儲存中…';
+
+      var cfg = {
+        send_email:          emailEnabled,
+        admin_email:         $('cfg_admin_email').value.trim(),
+        emailjs_service_id:  serviceId,
+        emailjs_template_id: templateId,
+        emailjs_public_key:  publicKey,
+        telegram_enabled:    tgEnabled,
+        telegram_bot_token:  tgToken,
+        telegram_chat_id:    tgChat,
+        updated_at:          firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      CONFIG_DOC.set(cfg)
+        .then(function () {
+          statusEl.textContent = '✓ 已儲存';
+          showAdminFlash('success', '設定已儲存。', true);
+          setTimeout(function () { statusEl.textContent = ''; }, 3000);
+        })
+        .catch(function (err) {
+          statusEl.textContent = '';
+          showAdminFlash('error', '儲存失敗：' + (err.message || err), false);
+        })
+        .finally(function () { btn.disabled = false; });
+    });
+
+    /* ════════════════════════════════════════════════════════
+       測試：Email（EmailJS）
+    ════════════════════════════════════════════════════════ */
+    $('btnTestEmail').addEventListener('click', function () {
+      var btn       = this;
+      var target    = $('test_email_target').value.trim();
+      var serviceId = $('cfg_emailjs_service_id').value.trim();
+      var templateId= $('cfg_emailjs_template_id').value.trim();
+      var publicKey = $('cfg_emailjs_public_key').value.trim();
+
+      if (!target) {
+        showAdminFlash('error', '請填入測試收件信箱。', false);
+        showTab('settings'); return;
+      }
+      if (!serviceId || !templateId || !publicKey) {
+        showAdminFlash('error', '請先填入 EmailJS 的 Service ID、Template ID 和 Public Key。', false);
+        showTab('settings'); return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = '送出中…';
+      showAdminFlash('info', '正在送出 Email 測試…', false);
+
+      emailjs.init({ publicKey: publicKey });
+      emailjs.send(serviceId, templateId, {
+        to_email:   target,
+        from_name:  '【測試】祥人 留言板',
+        from_email: target,
+        phone:      '—',
+        message:    '這是一封來自管理後台的 Email 測試通知，設定正確無誤。',
+        sent_at:    new Date().toLocaleString('zh-TW')
+      }).then(function () {
+        showAdminFlash('success', 'Email 測試已送出，請到 ' + target + ' 查收。', true);
+      }).catch(function (err) {
+        showAdminFlash('error', 'Email 送出失敗：' + (err.text || err.message || JSON.stringify(err)), false);
+      }).finally(function () {
+        btn.disabled    = false;
+        btn.textContent = '送出 Email 測試';
+      });
+    });
+
+    /* ════════════════════════════════════════════════════════
+       測試：Telegram
+    ════════════════════════════════════════════════════════ */
+    $('btnTestTelegram').addEventListener('click', function () {
+      var btn    = this;
+      var token  = $('cfg_tg_token').value.trim();
+      var chatId = $('cfg_tg_chat_id').value.trim();
+
+      if (!token || !chatId) {
+        showAdminFlash('error', '請先填入 Bot Token 與 Chat ID。', false);
+        showTab('settings'); return;
+      }
+
+      btn.disabled    = true;
+      btn.textContent = '送出中…';
+      showAdminFlash('info', '正在送出 Telegram 測試…', false);
+
+      var text = '🔔 *【測試通知】* 祥人留言板管理後台\n\n設定正確，Telegram 通知運作正常。\n\n時間：' +
+                 new Date().toLocaleString('zh-TW');
+
+      fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendMessage', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'Markdown' })
+      })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.ok) {
+          showAdminFlash('success', 'Telegram 測試訊息已送出！請到 Bot 查看。', true);
+        } else {
+          showAdminFlash('error', 'Telegram 回傳錯誤：' + (data.description || JSON.stringify(data)), false);
+        }
+      })
+      .catch(function (err) {
+        showAdminFlash('error', 'Telegram 送出失敗：' + (err.message || err), false);
+      })
+      .finally(function () {
+        btn.disabled    = false;
+        btn.textContent = '送出 Telegram 測試';
+      });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>

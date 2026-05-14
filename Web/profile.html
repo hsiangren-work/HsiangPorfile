@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>祥人 · Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #070711;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+    ::selection { background: rgba(6,182,212,0.3); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+    .fade-up   { animation: fadeUp 0.7s ease both; }
+    .fade-up-2 { animation: fadeUp 0.7s 0.15s ease both; }
+    .fade-up-3 { animation: fadeUp 0.7s 0.30s ease both; }
+    .bounce    { animation: bounce 2s infinite; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(7,7,17,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      background: none; border: none; cursor: pointer;
+      font-size: 22px; font-weight: 900; color: #fff; letter-spacing: -0.02em;
+      font-family: inherit;
+    }
+    .logo span { color: #06b6d4; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-link {
+      background: none; border: none; cursor: pointer;
+      color: #9ca3af; font-size: 14px; letter-spacing: 0.03em;
+      font-family: inherit; transition: color 0.2s;
+    }
+    .nav-link:hover { color: #06b6d4; }
+    .lang-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px; cursor: pointer;
+      color: #9ca3af; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; font-family: inherit;
+      transition: color 0.2s, border-color 0.2s;
+      padding: 4px 10px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .lang-btn:hover { color: #06b6d4; border-color: #06b6d4; }
+    .hamburger {
+      background: none; border: none; cursor: pointer;
+      color: #9ca3af; display: none; align-items: center;
+    }
+    .mobile-menu {
+      background: #0f0f1a; border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 20px 24px; display: none; flex-direction: column; gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-link {
+      background: none; border: none; cursor: pointer;
+      color: #d1d5db; font-size: 16px; text-align: left; font-family: inherit;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: #06b6d4; color: #030712;
+      border: none; border-radius: 12px; padding: 14px 28px;
+      font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-primary:hover { background: #22d3ee; transform: scale(1.04); box-shadow: 0 0 20px rgba(6,182,212,0.4); }
+    .btn-secondary {
+      background: transparent; color: #9ca3af;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+      padding: 14px 28px; font-size: 15px; font-weight: 500; cursor: pointer;
+      font-family: inherit; transition: border-color 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: #06b6d4; color: #06b6d4; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .hero-tag {
+      color: #06b6d4; font-size: 13px; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 58px); font-weight: 900;
+      color: #fff; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.02em;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: #9ca3af; font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.8; margin: 0 auto 40px; max-width: 620px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .scroll-indicator {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%); color: #374151;
+    }
+
+    /* ── SECTIONS ── */
+    .section     { padding: 96px 24px; }
+    .section-alt { padding: 96px 24px; background: rgba(255,255,255,0.02); }
+    .container   { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      color: #06b6d4; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      color: #fff; font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800; margin-bottom: 24px; letter-spacing: -0.02em;
+    }
+    .body-text { color: #9ca3af; line-height: 1.8; font-size: 15px; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .about-text { display: flex; flex-direction: column; gap: 20px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: rgba(6,182,212,0.4); }
+    .stat-num { font-size: 32px; font-weight: 900; color: #06b6d4; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .stat-label { color: #6b7280; font-size: 13px; line-height: 1.5; }
+
+    /* ── SERVICES ── */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .service-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 32px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(6,182,212,0.5); transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(6,182,212,0.08);
+    }
+    .service-card:hover .card-title { color: #06b6d4; }
+    .service-emoji { font-size: 36px; margin-bottom: 16px; }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; color: #fff; transition: color 0.2s; }
+    .card-subtitle { color: rgba(6,182,212,0.8); font-size: 13px; font-weight: 500; margin-bottom: 16px; }
+    .card-desc { color: #9ca3af; line-height: 1.8; font-size: 14px; margin-bottom: 20px; }
+    .card-divider { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 16px; }
+    .fits-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .fits-list  { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .fits-item  { display: flex; align-items: flex-start; gap: 8px; color: #9ca3af; font-size: 13px; }
+    .fits-arrow { color: #06b6d4; margin-top: 2px; flex-shrink: 0; }
+
+    /* ── MID CTA ── */
+    .mid-cta-section { padding: 64px 24px; text-align: center; }
+    .mid-cta {
+      max-width: 600px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(6,182,212,0.08), rgba(59,130,246,0.08));
+      border: 1px solid rgba(6,182,212,0.15);
+      border-radius: 24px; padding: 48px 40px;
+    }
+    .mid-cta p { color: #d1d5db; font-size: 18px; margin-bottom: 20px; }
+
+    /* ── TECH STACK ── */
+    .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .tech-card  { border: 1px solid; border-radius: 20px; padding: 28px; transition: transform 0.2s; }
+    .tech-card:hover { transform: translateY(-3px); }
+    .tech-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .tech-emoji { font-size: 28px; }
+    .tech-title { color: #fff; font-size: 16px; font-weight: 700; }
+    .tech-items { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .tech-item  { display: flex; align-items: flex-start; gap: 10px; color: #d1d5db; font-size: 14px; }
+    .tech-dot   { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+    .tech-note  { color: #6b7280; font-size: 12px; font-style: italic; }
+
+    /* ── CONTACT ── */
+    .contact-container { max-width: 720px; margin: 0 auto; text-align: center; }
+    .contact-btns  { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+    .contact-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+    .contact-card  {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px; min-width: 240px;
+    }
+    .contact-icon  {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #06b6d4; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-value { color: #e5e7eb; font-size: 14px; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 24px; text-align: center; color: #4b5563; font-size: 13px;
+    }
+    footer p + p { margin-top: 4px; font-size: 12px; }
+
+    /* ── GUESTBOOK ── */
+    .gb-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gb-field { margin-bottom: 16px; }
+    .gb-label { display: block; color: #d1d5db; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .gb-required { color: #06b6d4; }
+    .gb-optional { color: #6b7280; font-size: 12px; font-weight: 400; }
+    .gb-input {
+      width: 100%; padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 10px; color: #e5e7eb;
+      font-size: 15px; font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .gb-input:focus {
+      border-color: #06b6d4;
+      background: rgba(6,182,212,0.05);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12);
+    }
+    .gb-input::placeholder { color: #4b5563; }
+    textarea.gb-input { resize: vertical; min-height: 130px; }
+    .gb-flash {
+      padding: 14px 18px; border-radius: 10px;
+      margin-bottom: 24px; font-size: 14px; border-left: 4px solid;
+    }
+    .gb-flash-success { background: rgba(34,197,94,0.1);  color: #86efac; border-color: #22c55e; }
+    .gb-flash-error   { background: rgba(239,68,68,0.1);  color: #fca5a5; border-color: #ef4444; }
+
+    /* ── PORTFOLIO / TIMELINE ── */
+    .timeline { position: relative; padding-left: 36px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 12px; bottom: 12px;
+      width: 2px; background: rgba(6,182,212,0.2);
+    }
+    .company-block { position: relative; margin-bottom: 80px; }
+    .company-block::before {
+      content: ''; position: absolute; left: -43px; top: 10px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #06b6d4; box-shadow: 0 0 14px rgba(6,182,212,0.7);
+    }
+    .company-header { margin-bottom: 32px; }
+    .period-badge {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      color: #06b6d4; background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.25);
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .company-name { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .company-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-tag { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 8px; letter-spacing: 0.06em; }
+    .lang-tag.cyan { background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3); color: #06b6d4; }
+    .lang-tag.purple { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #a855f7; }
+    .company-role-tag {
+      font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 8px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #9ca3af;
+    }
+    .group-section { margin-bottom: 40px; }
+    .group-header { margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .group-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #06b6d4; background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.2);
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .group-title { font-size: 15px; font-weight: 600; color: #e5e7eb; }
+
+    /* ── PROJECT CARDS ── */
+    .project-grid { display: grid; gap: 16px; }
+    .project-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .project-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .project-card {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(6,182,212,0.4); transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(6,182,212,0.07);
+    }
+    .project-card-body { padding: 14px 16px; }
+    .project-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+    .project-desc { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+
+    /* ── YOUTUBE LITE ── */
+    .yt-wrap {
+      position: relative; aspect-ratio: 16/9;
+      background: #0d0d1a; overflow: hidden; cursor: pointer;
+    }
+    .yt-wrap img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; display: block; }
+    .yt-wrap:hover img { opacity: 0.75; }
+    .yt-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(0,0,0,0.7); border: 2px solid rgba(6,182,212,0.7);
+      display: flex; align-items: center; justify-content: center;
+      color: #06b6d4; pointer-events: none;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .yt-wrap:hover .yt-play {
+      background: rgba(6,182,212,0.25); border-color: #06b6d4;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    .yt-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .no-video {
+      aspect-ratio: 16/9; background: rgba(255,255,255,0.02);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #4b5563;
+    }
+    .no-video span { font-size: 12px; }
+
+    /* ── ABOUT + PORTFOLIO LAYOUT ── */
+    .about-portfolio-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-sidebar {
+      position: sticky;
+      top: 88px;
+    }
+    .about-sidebar .stats-grid { margin-top: 28px; }
+    .company-tech-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tech-tag-sm {
+      font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px;
+      color: #9ca3af; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-portfolio-grid { grid-template-columns: 240px 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .about-portfolio-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-sidebar { position: static; }
+      .services-grid { grid-template-columns: 1fr; }
+      .tech-grid  { grid-template-columns: 1fr; }
+      .mid-cta    { padding: 32px 24px; }
+      .gb-form-grid { grid-template-columns: 1fr; }
+      .project-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+      .project-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .timeline { padding-left: 20px; }
+      .company-block::before { left: -27px; }
+    }
+    @media (max-width: 480px) {
+      .project-grid.cols-3,
+      .project-grid.cols-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <button class="logo" onclick="smoothScroll('#top')">祥人<span>.</span></button>
+      <div class="nav-links">
+        <button class="nav-link" onclick="smoothScroll('#portfolio')">作品集</button>
+        <button class="nav-link" onclick="smoothScroll('#services')">服務項目</button>
+        <button class="nav-link" onclick="smoothScroll('#contact')">聯絡我</button>
+        <button class="nav-link" onclick="smoothScroll('#guestbook')">留言板</button>
+        <a href="profile-en.html" class="lang-btn">🌐 EN</a>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <svg id="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="mobile-link" onclick="smoothScroll('#portfolio')">作品集</button>
+      <button class="mobile-link" onclick="smoothScroll('#services')">服務項目</button>
+      <button class="mobile-link" onclick="smoothScroll('#contact')">聯絡我</button>
+      <button class="mobile-link" onclick="smoothScroll('#guestbook')">留言板</button>
+      <a href="profile-en.html" class="lang-btn" style="align-self:flex-start;">🌐 EN</a>
+      <button class="btn-primary" onclick="smoothScroll('#contact')" style="justify-content:center;">預約免費諮詢</button>
+    </div>
+  </nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <!-- 保持背景 blob 不變 -->
+    <div class="blob" style="top:20%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,0.12) 0%,transparent 70%);"></div>
+    
+    <div class="hero-content">
+      <p class="hero-tag fade-up">Unity & High-Performance Developer</p>
+      
+      <!-- 標題：強調十年底蘊與邏輯穩定 -->
+      <h1 class="hero-title fade-up-2">
+        以二十年開發底蘊<br>
+        <span class="hero-gradient">實作嚴謹且穩定的技術方案</span>
+      </h1>
+      
+      <!-- 副標：具體化 5+5 經驗，並提出 Serverless 優勢 -->
+      <p class="hero-sub fade-up-3">
+        融合 5 年 <strong style="color:#fff">Unity 專精</strong> 與 15 年以上 <strong style="color:#fff">MMO 系統架構</strong> 經驗。<br>
+        我擅長將複雜的邏輯轉化為高效能代碼，並透過現代化雲端技術，<br>
+        為您的專案打造「高穩定、低運維成本」的技術基礎。
+      </p>
+      
+      <div class="hero-btns fade-up-3">
+        <!-- 更改按鈕文字，導向技術評估 -->
+        <button class="btn-primary" onclick="smoothScroll('#contact')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          提交需求進行技術評估
+        </button>
+        <button class="btn-secondary" onclick="smoothScroll('#services')">了解開發範疇</button>
+        <button class="btn-secondary" onclick="smoothScroll('#portfolio')" style="border-color:rgba(6,182,212,0.3);color:#06b6d4;">🎮 查看作品集</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT + PORTFOLIO ────────────────────────────────── -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="about-portfolio-grid">
+
+        <!-- ── 左欄：關於我 (Sticky Sidebar) ── -->
+        <div class="about-sidebar">
+          <p class="section-tag">ABOUT ME</p>
+          <h2 style="color:#fff;font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-0.02em;margin-bottom:18px;">關於我</h2>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:4px;">
+            <p class="body-text">你好，我是 <strong style="color:#fff">祥人</strong>。在軟體與遊戲開發領域深耕超過 <strong style="color:#fff">20 年</strong>，見證技術從底層硬體到雲端架構的每一次躍進。</p>
+            <p class="body-text">早期專注於 <strong style="color:#fff">MMO RPG 的 Client/Server 核心實作</strong>，練就對資料一致性、記憶體管理與系統解耦的工程直覺。</p>
+            <p class="body-text">近 5 年轉向 <strong style="color:#fff">Unity C# 跨平台開發</strong>，推崇以 <strong style="color:#fff">BaaS/Serverless</strong> 為核心的現代化架構。</p>
+            <p class="body-text" style="color:#67e8f9;font-weight:500;">最優秀的方案，永遠是在穩定與效能間取得最優解。</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">年技術沉澱<br>跨世代開發經驗</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">MMO</div>
+              <div class="stat-label">高連線密度<br>系統架構背景</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">Unity</div>
+              <div class="stat-label">5年深耕<br>跨平台實作實績</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">顧問級</div>
+              <div class="stat-label">從規格審閱<br>到完整交付</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 右欄：作品集時間軸 ── -->
+        <div>
+          <p class="section-tag">PORTFOLIO</p>
+          <h2 class="section-title" style="margin-bottom:48px;">作品集與工作經歷</h2>
+          <div class="timeline">
+
+            <!-- ── 博弈遊戲公司 2020–2026 ── -->
+            <div class="company-block">
+              <div class="company-header">
+                <span class="period-badge">2020 — 2026</span>
+                <h3 class="company-name">科技娛樂公司</h3>
+                <div class="company-tags">
+                  <span class="lang-tag cyan">Unity / C#</span>
+                  <span class="company-role-tag">遊戲工程師</span>
+                </div>
+                <div class="company-tech-tags">
+                  <span class="tech-tag-sm">Unity</span>
+                  <span class="tech-tag-sm">C#</span>
+                  <span class="tech-tag-sm">iOS</span>
+                  <span class="tech-tag-sm">Android</span>
+                  <span class="tech-tag-sm">WebSocket</span>
+                  <span class="tech-tag-sm">遊戲動畫系統</span>
+                  <span class="tech-tag-sm">壓力測試工具</span>
+                  <span class="tech-tag-sm">錄影監控系統</span>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">TOOLS</span>
+                  <span class="group-title">工具程式開發 · 獨立開發</span>
+                </div>
+                <div class="project-grid cols-3">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="1oqCJe0xq68">
+                      <img src="https://img.youtube.com/vi/1oqCJe0xq68/mqdefault.jpg" alt="遊戲錄影與監控程式" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">遊戲錄影與監控程式</p>
+                      <p class="project-desc">為 QA 設計的自動錄影工具，即時監控遊戲狀態，異常時自動標記截點</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="fQzMAVEBT1I">
+                      <img src="https://img.youtube.com/vi/fQzMAVEBT1I/mqdefault.jpg" alt="壓測機器人管理程式" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">壓測機器人管理程式</p>
+                      <p class="project-desc">批次調度多台壓測機器人，提供即時狀態監控與行為腳本控制介面</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="puUY3y-FDmA">
+                      <img src="https://img.youtube.com/vi/puUY3y-FDmA/mqdefault.jpg" alt="遊戲壓測機器人程式" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">遊戲壓測機器人程式</p>
+                      <p class="project-desc">模擬大量玩家同時連線，驗證伺服器在高並發下的承載極限</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">CLIENT · SOLO</span>
+                  <span class="group-title">遊戲 Client 端 · 獨立開發</span>
+                </div>
+                <div class="project-grid cols-4">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="4b4n2Tjavyk">
+                      <img src="https://img.youtube.com/vi/4b4n2Tjavyk/mqdefault.jpg" alt="棒球大聯盟DEMO" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">棒球大聯盟 DEMO</p>
+                      <p class="project-desc">棒球主題電子博弈遊戲，Client 端全部獨立開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="lY7sqq36rqU">
+                      <img src="https://img.youtube.com/vi/lY7sqq36rqU/mqdefault.jpg" alt="兩人麻將" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">兩人麻將</p>
+                      <p class="project-desc">雙人麻將博弈遊戲，Client 端全部獨立開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="aUn4VEFFofE">
+                      <img src="https://img.youtube.com/vi/aUn4VEFFofE/mqdefault.jpg" alt="海陸大戰" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">海陸大戰</p>
+                      <p class="project-desc">海陸主題動作博弈遊戲，Client 端全部獨立開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="DGqff4S7CtY">
+                      <img src="https://img.youtube.com/vi/DGqff4S7CtY/mqdefault.jpg" alt="海底兩萬里" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">海底兩萬里</p>
+                      <p class="project-desc">海洋探索主題博弈遊戲，Client 端全部獨立開發</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">CLIENT · PARTIAL</span>
+                  <span class="group-title">遊戲 Client 端 · 部分開發</span>
+                </div>
+                <div class="project-grid cols-4">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="t2zo2IHRN-Y">
+                      <img src="https://img.youtube.com/vi/t2zo2IHRN-Y/mqdefault.jpg" alt="淘金寶藏" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">淘金寶藏</p>
+                      <p class="project-desc">參與 Client 端功能模組開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="CWc9BLTTmYQ">
+                      <img src="https://img.youtube.com/vi/CWc9BLTTmYQ/mqdefault.jpg" alt="五路福星" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">五路福星</p>
+                      <p class="project-desc">參與 Client 端功能模組開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="oP37Cw4oQuw">
+                      <img src="https://img.youtube.com/vi/oP37Cw4oQuw/mqdefault.jpg" alt="戰神奧丁" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">戰神奧丁</p>
+                      <p class="project-desc">參與 Client 端功能模組開發</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="jM5yf3dpu9E">
+                      <img src="https://img.youtube.com/vi/jM5yf3dpu9E/mqdefault.jpg" alt="招財轉輪" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">招財轉輪</p>
+                      <p class="project-desc">參與 Client 端功能模組開發</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /博弈公司 -->
+
+            <!-- ── 思維工坊 2004–2020 ── -->
+            <div class="company-block">
+              <div class="company-header">
+                <span class="period-badge">2004 — 2020</span>
+                <h3 class="company-name">思維工坊</h3>
+                <div class="company-tags">
+                  <span class="lang-tag purple">C++</span>
+                  <span class="company-role-tag">遊戲工程師</span>
+                </div>
+                <div class="company-tech-tags">
+                  <span class="tech-tag-sm">C++</span>
+                  <span class="tech-tag-sm">Server 架構設計</span>
+                  <span class="tech-tag-sm">多執行緒</span>
+                  <span class="tech-tag-sm">TCP/IP</span>
+                  <span class="tech-tag-sm">資料庫設計</span>
+                  <span class="tech-tag-sm">資料編輯器</span>
+                  <span class="tech-tag-sm">MMORPG 後端</span>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">PARTICIPATED</span>
+                  <span class="group-title">參與開發 · Server 端 + 資料編輯器</span>
+                </div>
+                <div class="project-grid cols-3">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="lGck-RJv48c">
+                      <img src="https://img.youtube.com/vi/lGck-RJv48c/mqdefault.jpg" alt="神諭之戰 Rune of Magic" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">神諭之戰 (Rune of Magic)</p>
+                      <p class="project-desc">曾風靡歐美的知名 MMORPG，負責 Server 端功能開發與資料編輯器</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="Uy--xawRui8">
+                      <img src="https://img.youtube.com/vi/Uy--xawRui8/mqdefault.jpg" alt="群龍默示錄" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">群龍默示錄</p>
+                      <p class="project-desc">MMORPG，負責 Server 端功能開發與資料編輯器</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="rhXDeaKnOpI">
+                      <img src="https://img.youtube.com/vi/rhXDeaKnOpI/mqdefault.jpg" alt="烈燄戰紀" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">烈燄戰紀</p>
+                      <p class="project-desc">動作 RPG，負責 Server 端功能開發與資料編輯器</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">FULL SOLO</span>
+                  <span class="group-title">獨力完成 · Client + Server + 資料編輯器</span>
+                </div>
+                <div class="project-grid cols-3">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="hNmulNi1g1o">
+                      <img src="https://img.youtube.com/vi/hNmulNi1g1o/mqdefault.jpg" alt="娜娜奇幻冒險" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">娜娜奇幻冒險</p>
+                      <p class="project-desc">Client、Server、資料編輯器三端全部獨力完成</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="GG8McJOeNqU">
+                      <img src="https://img.youtube.com/vi/GG8McJOeNqU/mqdefault.jpg" alt="娜娜奇幻冒險RE" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">娜娜奇幻冒險 RE</p>
+                      <p class="project-desc">前作強化改版，三端全部獨力完成</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="E08qou-Ljuo">
+                      <img src="https://img.youtube.com/vi/E08qou-Ljuo/mqdefault.jpg" alt="娜娜的三國冒險" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">娜娜的三國冒險</p>
+                      <p class="project-desc">三國題材線上遊戲，三端全部獨力完成</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /思維工坊 -->
+
+            <!-- ── 大宇資訊 2000–2004 ── -->
+            <div class="company-block">
+              <div class="company-header">
+                <span class="period-badge">2000 — 2004</span>
+                <h3 class="company-name">大宇資訊</h3>
+                <div class="company-tags">
+                  <span class="lang-tag purple">C++</span>
+                  <span class="company-role-tag">遊戲工程師</span>
+                </div>
+                <div class="company-tech-tags">
+                  <span class="tech-tag-sm">C++</span>
+                  <span class="tech-tag-sm">MMO Server 後端</span>
+                  <span class="tech-tag-sm">資料編輯器</span>
+                  <span class="tech-tag-sm">網路封包處理</span>
+                </div>
+              </div>
+
+              <div class="group-section">
+                <div class="group-header">
+                  <span class="group-label">PARTICIPATED</span>
+                  <span class="group-title">參與開發 · Server 端 + 資料編輯器</span>
+                </div>
+                <div class="project-grid cols-3">
+                  <div class="project-card">
+                    <div class="yt-wrap" data-vid="7sK5wvJHNKU">
+                      <img src="https://img.youtube.com/vi/7sK5wvJHNKU/mqdefault.jpg" alt="軒轅劍Online" loading="lazy">
+                      <button class="yt-play" aria-label="播放"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg></button>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">軒轅劍 Online</p>
+                      <p class="project-desc">知名武俠 IP 線上遊戲，負責 Server 端功能開發與資料編輯器</p>
+                    </div>
+                  </div>
+                  <div class="project-card">
+                    <div class="no-video">
+                      <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                      <span>影片未公開</span>
+                    </div>
+                    <div class="project-card-body">
+                      <p class="project-title">飛天歷險 Online（前半部）</p>
+                      <p class="project-desc">負責前半期 Server 端功能開發與資料編輯器</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /大宇資訊 -->
+
+          </div><!-- /timeline -->
+        </div><!-- /右欄 -->
+
+      </div><!-- /about-portfolio-grid -->
+    </div>
+  </section>
+
+  <!-- ── SERVICES ─────────────────────────────────────────── -->
+  <section class="section-alt" id="services">
+    <div class="container">
+      <p class="section-tag">Services</p>
+      <h2 class="section-title">服務項目</h2>
+      <p class="body-text" style="margin-bottom:48px;max-width:500px;">基於實戰經驗的技術承諾，為不同階段的專案提供最合適的實作途徑。</p>
+      <div class="services-grid">
+
+        <!-- 手機應用 -->
+        <div class="service-card">
+          <div class="service-emoji">🎯</div>
+          <h3 class="card-title">跨平台 App 實作</h3>
+          <p class="card-subtitle">Unity 技術棧的效能與效率優勢</p>
+          <p class="card-desc">利用 Unity 引擎優異的跨平台特性，實現 iOS 與 Android 同時部署。我專注於前端互動邏輯與 API 高效串接。</p>
+          <div class="card-divider">
+            <p class="fits-label">解決你的問題：</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>需要高度客製化的互動介面而非標準 UI</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>希望同一套邏輯能同時發布至雙平台以節省維護成本</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>需要實作複雜的即時連線功能（如同步、配對）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 網頁應用 -->
+        <div class="service-card">
+          <div class="service-emoji">🌐</div>
+          <h3 class="card-title">輕量化網頁系統</h3>
+          <p class="card-subtitle">Serverless 架構帶來的低維運成本</p>
+          <p class="card-desc">優先使用 Firebase / Supabase 等雲端代管方案，為你建立無需管理機房的 Web 應用。從資料表結構規劃到 WebGL 內容嵌入，確保前端呈現與資料存取流暢且安全。</p>
+          <div class="card-divider">
+            <p class="fits-label">解決你的問題：</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>需要具備資料庫功能但不想負擔高昂的伺服器管理費</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>想將互動式作品透過 WebGL 無縫整合至品牌網站</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>需要能快速迭代且具備高安全性驗證的後台管理系統</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 遊戲互動 -->
+        <div class="service-card">
+          <div class="service-emoji">🎮</div>
+          <h3 class="card-title">遊戲原型與邏輯實作</h3>
+          <p class="card-subtitle">將企劃書轉化為可穩定運行的成品</p>
+          <p class="card-desc">發揮十年 MMO 後端經驗，處理多人連線邏輯與複雜的狀態機設計。我專注於「技術原型」與「核心機制」的開發，能提供透明的技術評估，避開開發過程中的效能地雷。</p>
+          <div class="card-divider">
+            <p class="fits-label">解決你的問題：</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>已有核心玩法企劃，需要專業技術執行落地</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>需要實作嚴謹的數值邏輯或多人即時同步機制</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>開發資源有限，需要由經驗豐富的工程師協助規格取捨</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 企業工具 -->
+        <div class="service-card">
+          <div class="service-emoji">⚙️</div>
+          <h3 class="card-title">C# 桌面工具與自動化</h3>
+          <p class="card-subtitle">針對特定場景設計的高可靠性工具</p>
+          <p class="card-desc">專注於 Windows 環境的桌面應用開發。不論是串接外部硬體設備、海量 Excel 資料處理，或是企業內部的輕量級管理工具（SQLite 方案），皆能提供穩定、易操作的解決方案。</p>
+          <div class="card-divider">
+            <p class="fits-label">解決你的問題：</p>
+            <ul class="fits-list">
+              <li class="fits-item"><span class="fits-arrow">›</span>人工作業重複性高，需要可靠的自動化腳本</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>需要串接硬體設備進行數據採集與本地化儲存</li>
+              <li class="fits-item"><span class="fits-arrow">›</span>現有的 ERP 或報表系統需要中間層進行資料格式轉化</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MID CTA ─────────────────────────────────────────── -->
+  <div class="mid-cta-section">
+    <div class="mid-cta">
+      <p>看到喜歡的案例？讓我為你的專案做類似的事。</p>
+      <button class="btn-primary" onclick="smoothScroll('#contact')" style="margin:0 auto;">
+        與我討論你的需求
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── TECH STACK ─────────────────────────────────────── -->
+  <section class="section-alt" id="tech">
+    <div class="container">
+      <p class="section-tag">Tech Stack</p>
+      <h2 class="section-title">技術棧</h2>
+      <div class="tech-grid">
+
+        <div class="tech-card" style="background:rgba(168,85,247,0.08);border-color:rgba(168,85,247,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🧠</span>
+            <h3 class="tech-title">高效能底層邏輯</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>C / C++ — 效能關鍵場景的首選</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>記憶體管理與低延遲系統開發實戰</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>大型 MMO Client/Server 架構設計</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#a855f7;"></span>即時封包處理與高並發系統優化</li>
+          </ul>
+          <p class="tech-note">適用場景：即時連線功能、效能要求高的核心模組</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🖥️</span>
+            <h3 class="tech-title">跨平台視覺化開發</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>Unity + C# — 一套專案多平台輸出</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>iOS / Android / WebGL / PC 同步建置</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>2D / 3D 遊戲與互動應用開發</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#06b6d4;"></span>跨平台 UI/UX 實作</li>
+          </ul>
+          <p class="tech-note">適用場景：手機 App、互動網頁體驗、中小型遊戲</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🗄️</span>
+            <h3 class="tech-title">資料庫與後端架構</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>SQL 關聯式資料庫設計與查詢優化</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>RESTful API 設計與整合</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>Server-Client 通訊架構設計</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#22c55e;"></span>資料建模與擴展性規劃</li>
+          </ul>
+          <p class="tech-note">適用場景：需要資料儲存與管理的任何應用</p>
+        </div>
+
+        <div class="tech-card" style="background:rgba(249,115,22,0.08);border-color:rgba(249,115,22,0.25);">
+          <div class="tech-header">
+            <span class="tech-emoji">🔧</span>
+            <h3 class="tech-title">開發工具與流程</h3>
+          </div>
+          <ul class="tech-items">
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>Git 版本控管</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>跨平台建置流程（iOS / Android / Web）</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>需求分析 → 原型 → 測試 → 交付</li>
+            <li class="tech-item"><span class="tech-dot" style="background:#f97316;"></span>完整文件與透明溝通</li>
+          </ul>
+          <p class="tech-note">從第一次溝通到最終上線，全程負責</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ── CONTACT ─────────────────────────────────────────── -->
+  <section class="section" id="contact">
+    <div class="contact-container">
+      <p class="section-tag">Technical Assessment</p>
+      <h2 class="section-title" style="font-size:32px;">已有初步規格或參考文獻？</h2>
+      <p class="body-text" style="font-size:17px;line-height:1.8;max-width:600px;margin:0 auto 48px;">
+        無論是已擬定好的需求書 (PRD)、功能清單，或是需要轉化為程式碼的學術論文 (Paper)，我能為你進行具體的技術拆解。我會針對實作難度、效能瓶頸及技術選型給予務實建議。
+      </p>
+      
+      <div class="contact-btns">
+        <!-- 核心按鈕：強調文件傳遞 -->
+        <a href="mailto:hsiangren.work@gmail.com?subject=技術評估需求諮詢&body=你好，我有一份[需求文件/論文]希望進行實作評估..." class="btn-primary" style="padding:16px 32px;font-size:16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          附上文件，獲取開發建議
+        </a>
+        <a href="https://line.me/ti/p/@882lzpyh" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:16px 32px;font-size:16px;">
+          透過 LINE 傳送資料
+        </a>
+      </div>
+
+      <p style="font-size: 13px; color: #6b7280; margin-top: 24px;">
+        * 所有提交的文件將僅供評估使用，嚴格遵守保密義務。
+      </p>
+    </div>
+  </section>
+
+  <!-- ── GUESTBOOK ─────────────────────────────────────── -->
+  <section class="section-alt" id="guestbook">
+    <div class="container" style="max-width:720px;">
+      <p class="section-tag">Guestbook</p>
+      <h2 class="section-title">留言板</h2>
+      <p class="body-text" style="margin-bottom:36px;">有任何想說的話、合作提案或問題，歡迎直接留言，我會盡快回覆。</p>
+
+      <div id="gb-flash" class="gb-flash" style="display:none;"></div>
+
+      <form id="gb-form">
+        <div class="gb-form-grid">
+          <div class="gb-field">
+            <label class="gb-label">姓名 <span class="gb-required">*</span></label>
+            <input type="text" id="gb-name" class="gb-input" maxlength="50" required autocomplete="name" placeholder="你的稱呼">
+          </div>
+          <div class="gb-field">
+            <label class="gb-label">Email <span class="gb-required">*</span></label>
+            <input type="email" id="gb-email" class="gb-input" maxlength="100" required autocomplete="email" placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="gb-field">
+          <label class="gb-label">電話 <span class="gb-optional">（選填）</span></label>
+          <input type="tel" id="gb-phone" class="gb-input" maxlength="30" autocomplete="tel" placeholder="可填可不填">
+        </div>
+        <div class="gb-field">
+          <label class="gb-label">留言內容 <span class="gb-required">*</span></label>
+          <textarea id="gb-content" class="gb-input" rows="6" maxlength="2000" required placeholder="想說的話、合作提案…"></textarea>
+        </div>
+        <div style="margin-top:20px;">
+          <button type="submit" id="gb-submit" class="btn-primary">送出留言</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 祥人 · 全棧自由開發者 · Taiwan</p>
+    <p>Unity · C# · C++ · SQL · RESTful API</p>
+    <p style="margin-top:10px;">
+      <a href="admin.html"
+         style="color:#374151;font-size:11px;text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;"
+         onmouseover="this.style.color='#06b6d4'" onmouseout="this.style.color='#374151'">管理員入口</a>
+    </p>
+  </footer>
+
+  <!-- ══ Firebase SDK ══════════════════════════════════════ -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // ▼▼▼ 請將下方替換為你的 Firebase 專案設定 ▼▼▼
+const firebaseConfig = {
+  apiKey: "AIzaSyDYZpO9uHcWrf9OXdgQXXSGk7yb_PhLAr0",
+  authDomain: "hsiang-site.firebaseapp.com",
+  projectId: "hsiang-site",
+  storageBucket: "hsiang-site.firebasestorage.app",
+  messagingSenderId: "906328432539",
+  appId: "1:906328432539:web:e9366239ef094508158b3e",
+  measurementId: "G-MZYDGG2WKS"
+};
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+  </script>
+
+  <!-- ══ 留言板邏輯 ════════════════════════════════════════ -->
+  <script>
+  (function () {
+    var form      = document.getElementById('gb-form');
+    var flashEl   = document.getElementById('gb-flash');
+    var submitBtn = document.getElementById('gb-submit');
+
+    function showFlash(type, msg) {
+      flashEl.className      = 'gb-flash gb-flash-' + type;
+      flashEl.textContent    = msg;
+      flashEl.style.display  = 'block';
+      if (type === 'success') {
+        setTimeout(function () { flashEl.style.display = 'none'; }, 5000);
+      }
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name    = document.getElementById('gb-name').value.trim();
+      var email   = document.getElementById('gb-email').value.trim();
+      var phone   = document.getElementById('gb-phone').value.trim();
+      var content = document.getElementById('gb-content').value.trim();
+
+      // 驗證
+      var errors = [];
+      if (!name)    errors.push('請填寫姓名。');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                    errors.push('請填寫有效的 Email。');
+      if (!content) errors.push('請填寫留言內容。');
+      if (name.length    > 50)   errors.push('姓名過長（最多 50 字）。');
+      if (phone.length   > 30)   errors.push('電話過長。');
+      if (content.length > 2000) errors.push('留言過長（最多 2000 字）。');
+      if (errors.length) { showFlash('error', errors.join(' ')); return; }
+
+      submitBtn.disabled    = true;
+      submitBtn.textContent = '送出中…';
+      flashEl.style.display = 'none';
+
+      // 寫入 Firestore
+      db.collection('messages').add({
+        name:       name,
+        email:      email,
+        phone:      phone,
+        content:    content,
+        user_agent: (navigator.userAgent || '').substring(0, 255),
+        created_at: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function () {
+        showFlash('success', '感謝你的留言！我會盡快回覆。');
+        form.reset();
+        sendNotifications({ name: name, email: email, phone: phone, content: content });
+      }).catch(function (err) {
+        showFlash('error', '送出失敗，請稍後再試。（' + (err.message || err) + '）');
+      }).finally(function () {
+        submitBtn.disabled    = false;
+        submitBtn.textContent = '送出留言';
+      });
+    });
+    /* ── 送出通知（Telegram / Email） ── */
+    function sendNotifications(data) {
+      db.collection('config').doc('notifications').get().then(function (doc) {
+        if (!doc.exists) return;
+        var cfg = doc.data();
+
+        // Telegram
+        if (cfg.telegram_enabled && cfg.telegram_bot_token && cfg.telegram_chat_id) {
+          var lines = [
+            '🔔 *新留言通知*',
+            '',
+            '👤 姓名：' + data.name,
+            '📧 Email：' + data.email
+          ];
+          if (data.phone) lines.push('📞 電話：' + data.phone);
+          lines.push('', '💬 留言：', data.content, '', '🕐 時間：' + new Date().toLocaleString('zh-TW'));
+
+          fetch('https://api.telegram.org/bot' + encodeURIComponent(cfg.telegram_bot_token) + '/sendMessage', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+              chat_id:    cfg.telegram_chat_id,
+              text:       lines.join('\n'),
+              parse_mode: 'Markdown'
+            })
+          }).catch(function () {});
+        }
+
+        // EmailJS
+        if (cfg.send_email && cfg.emailjs_service_id && cfg.emailjs_template_id && cfg.emailjs_public_key) {
+          emailjs.init({ publicKey: cfg.emailjs_public_key });
+          emailjs.send(cfg.emailjs_service_id, cfg.emailjs_template_id, {
+            to_email:   cfg.admin_email  || '',
+            from_name:  data.name,
+            from_email: data.email,
+            phone:      data.phone       || '（未填）',
+            message:    data.content,
+            sent_at:    new Date().toLocaleString('zh-TW')
+          }).catch(function () {});
+        }
+      }).catch(function () {});
+    }
+
+  })();
+  </script>
+
+  <script>
+    // Nav scroll effect
+    window.addEventListener('scroll', function () {
+      document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu toggle
+    var menuOpen = false;
+    function toggleMenu() {
+      menuOpen = !menuOpen;
+      document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+      document.getElementById('icon-menu').style.display  = menuOpen ? 'none'  : 'block';
+      document.getElementById('icon-close').style.display = menuOpen ? 'block' : 'none';
+    }
+
+    // Smooth scroll helper
+    function smoothScroll(href) {
+      if (menuOpen) toggleMenu();
+      var el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <!-- ── YouTube Lite ── -->
+  <script>
+    document.querySelectorAll('.yt-wrap[data-vid]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var vid = el.dataset.vid;
+        el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>';
+      });
+    });
+  </script>
+
+</body>
+</html>
